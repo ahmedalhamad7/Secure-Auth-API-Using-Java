@@ -131,13 +131,6 @@ The 16 integration tests cover:
 
 Reports are written to `target/surefire-reports/` and uploaded as a GitHub Actions artifact. The Docker build packages without tests; run the CI or Maven tests as a separate gate before using the image.
 
-## Security design and limitations
-
-This is a learning project, not a production identity provider. JWTs are signed, not encrypted; do not put confidential information in claims. The role is captured in each token, so an administrative role change or account deletion does not immediately revoke all existing tokens. The default lifetime limits this window. The API deliberately omits refresh tokens, logout/revocation, MFA, email verification, password recovery and distributed login rate limiting. Duplicate-account responses expose account existence; a public production registration flow would need enumeration-resistant design. Use HTTPS, a secret manager, managed identity or an external identity provider, rate limits, request-size limits, dependency scanning, key rotation, monitoring and least-privilege database accounts before any real deployment. BCrypt limits inputs to 72 UTF-8 bytes; this demo rejects longer passwords rather than silently truncating them. CSRF is disabled only because credentials are not accepted through cookies. Do not reuse that setting for a cookie-based browser application. The same database account handles migrations and queries for local simplicity. Admin bootstrap is a local operator action, not a production provisioning mechanism. The audit logs are application events, not tamper-resistant audit storage.
-
-## Cleanup
-
-`docker compose down` stops services but preserves database data. `docker compose down -v` also deletes all local database data; use only for disposable development data.
 
 ## Project layout
 
