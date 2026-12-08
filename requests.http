@@ -1,0 +1,32 @@
+# IntelliJ HTTP Client: run register once, then login.
+@baseUrl = http://localhost:8080
+@email = user@example.test
+@password = ExamplePassword123!
+
+### Public health
+GET {{baseUrl}}/actuator/health
+
+### Register
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{"email":"{{email}}","password":"{{password}}"}
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{"email":"{{email}}","password":"{{password}}"}
+
+> {% client.global.set("accessToken", response.body.accessToken); %}
+
+### Profile: 200 with a valid token
+GET {{baseUrl}}/api/users/me
+Authorization: Bearer {{accessToken}}
+
+### Admin endpoint: 403 with a normal user token
+GET {{baseUrl}}/api/admin/status
+Authorization: Bearer {{accessToken}}
+
+### No credentials: 401
+GET {{baseUrl}}/api/users/me

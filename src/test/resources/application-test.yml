@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:h2:mem:secureauth;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE}
+    username: ${TEST_DB_USERNAME:sa}
+    password: ${TEST_DB_PASSWORD:}
+app:
+  jwt:
+    secret-base64: ${TEST_JWT_SECRET_BASE64:YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXowMTIzNDU=}
+    issuer: secure-auth-test
+    audience: secure-auth-test-client
+    ttl-seconds: 900
+  admin:
+    bootstrap-enabled: false

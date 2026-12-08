@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: java-secure-auth-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/secure_auth}
+    username: ${DB_USERNAME:secure_auth}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+app:
+  jwt:
+    secret-base64: ${JWT_SECRET_BASE64}
+    issuer: ${JWT_ISSUER:secure-auth-api}
+    audience: ${JWT_AUDIENCE:secure-auth-client}
+    ttl-seconds: ${JWT_TTL_SECONDS:900}
+  admin:
+    bootstrap-enabled: ${ADMIN_BOOTSTRAP_ENABLED:false}
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
